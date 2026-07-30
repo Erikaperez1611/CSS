@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VideoGame CSS Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#050816,#09132d,#160b32);
+color:white;
+overflow-x:hidden;
+
+}
+
+/* Fondo animado */
+
+body::before{
+
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00f7ff22 2px,transparent 3px),
+radial-gradient(circle,#ff00ff22 2px,transparent 3px);
+background-size:90px 90px;
+animation:fondo 20s linear infinite;
+z-index:-1;
+
+}
+
+@keyframes fondo{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(-90px,-90px);}
+
+}
+
+.contenedor{
+
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:50px 0;
+
+}
+
+h1{
+
+font-family:'Orbitron',sans-serif;
+text-align:center;
+font-size:3rem;
+color:#00f7ff;
+text-shadow:0 0 20px #00f7ff;
+animation:bajar 1s;
+
+}
+
+.subtitulo{
+
+text-align:center;
+margin:20px auto 50px;
+font-size:20px;
+color:#ccc;
+
+}
+
+/* GRID */
+
+.tarjetas{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+
+}
+
+/* TARJETAS */
+
+.tarjeta{
+
+background:#111827;
+border:2px solid #00f7ff55;
+border-radius:18px;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 0 20px rgba(0,255,255,.15);
+
+}
+
+.tarjeta:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 30px cyan;
+
+}
+
+/* CABECERA */
+
+.cabecera{
+
+padding:20px;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-family:'Orbitron',sans-serif;
+font-size:18px;
+background:linear-gradient(90deg,#1e3a8a,#4c1d95);
+
+}
+
+.cabecera:hover{
+
+background:linear-gradient(90deg,#2563eb,#6d28d9);
+
+}
+
+.icono{
+
+font-size:22px;
+transition:.4s;
+
+}
+
+/* CONTENIDO */
+
+.contenido{
+
+max-height:0;
+overflow:hidden;
+padding:0 20px;
+transition:max-height .6s ease,padding .6s ease;
+
+}
+
+.contenido p{
+
+line-height:1.8;
+margin:15px 0;
+
+}
+
+/* BOTONES */
+
+button{
+
+width:100%;
+padding:14px;
+margin-bottom:20px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+background:linear-gradient(90deg,#00f7ff,#00b7ff);
+color:#08111f;
+transition:.35s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+box-shadow:0 0 20px cyan;
+
+}
+
+/* Tarjeta activa */
+
+.tarjeta.activa .contenido{
+
+max-height:400px;
+padding:20px;
+
+}
+
+.tarjeta.activa .icono{
+
+transform:rotate(180deg);
+
+}
+
+/* DOCUMENTACION */
+
+.documentacion{
+
+margin-top:50px;
+background:#111827;
+padding:35px;
+border-radius:20px;
+border:2px solid #00f7ff55;
+box-shadow:0 0 20px rgba(0,255,255,.15);
+
+}
+
+.documentacion h2{
+
+font-family:'Orbitron';
+color:#00f7ff;
+margin-bottom:15px;
+
+}
+
+.documentacion p{
+
+line-height:1.8;
+
+}
+
+footer{
+
+margin-top:40px;
+text-align:center;
+color:#aaa;
+
+}
+
+/* Animaciones */
+
+@keyframes bajar{
+
+from{
+
+opacity:0;
+transform:translateY(-40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:768px){
+
+h1{
+
+font-size:2.2rem;
+
+}
+
+}
+
+@media(max-width:500px){
+
+h1{
+
+font-size:1.8rem;
+
+}
+
+.subtitulo{
+
+font-size:16px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>🎮 Introducción al Lenguaje CSS</h1>
+
+<p class="subtitulo">
+Aprende a separar la presentacion del contenido: aplica estilos, controla la disposicion de los objetos, adapta el sitio a cualquier pantalla y da vida a la interfaz con interactividad y animaciones.
+
+<div class="documentacion">
+
+<h2>🎮 En el diseño web se afirma que "el contenido es del usuario, pero la experiencia es del diseñador". Considerando que CSS controla toda la dimensión visual e interactiva, ¿hasta qué punto es responsabilidad ética del diseñador que un sitio sea accesible, legible y usable para todas las personas, incluidas aquellas con discapacidad visual o motriz?</h2>
+
+<p>
+En mi opinión yo pienso que el diseñador web, si tiene la responsabilidad ética
+de crear sitios que no solo sean atractivos, sino que también sean accesibles y funcionales
+para todas las personas. Aunque el contenido pertenece al usuario o a la empresa,
+la forma en que se presenta depende completamente del diseñador. Es por ello que el 
+CSS es una herramienta clave, que permite mejorar la legibilidad mediante el uso
+de colores adecuados, buen contraste, tipografías claras, interfaz simple de usar y botones fáciles de identificar.
+
+Un ejemplo es Pinterest, el cual cuenta con una interfaz organizada, 
+con imágenes bien distribuidas y un diseño adaptable para cuelaquier dispositivo, 
+ya sean computadoras, tabletas o celulares. Estas características hacen que la navegación en esta plataforma sea
+sencilla e intuitiva, demostrando que un buen diseño puede ser inclusivo y mejorar la experiencia de todos los usuarios.
+
+</p>
+
+</div>
+</div>
+
+
+<h2>>🎮 Habilidades  </h1>
+</div>
+
+
+<div class="tarjetas">
+
+<div class="tarjeta">
+
+<div class="cabecera">
+<span>🎨 Carrera</span>
+<span class="icono">▼</span>
+</div>
+
+<div class="contenido">
+
+<p>
+ 9° Diseño Grafico 
+</p>
+
+<button>Iniciar misión</button>
+
+</div>
+
+</div>
+
+<div class="tarjeta">
+
+<div class="cabecera">
+<span>🕹 Datos</span>
+<span class="icono">▼</span>
+</div>
+
+<div class="contenido">
+
+<p>
+Alumna: Erika Nayeli Trujillo Perez
+</p>
+
+<button>Explorar perfil</button>
+
+</div>
+
+</div>
+
+<div class="tarjeta">
+
+<div class="cabecera">
+<span> Habilidades </span>
+<span class="icono">▼</span>
+</div>
+
+<div class="contenido">
+
+<p> Dibujar
+
+</p>
+<p>
+Pintar
+</p>
+<p>
+Tejer
+</p>
+<button>Manos a la obra</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+<footer>
+
+👾 Erika Nayeli Trujillo Perez / 9° Diseño Grafico.
+
+</footer>
+
+</div>
+
+<script>
+
+const tarjetas=document.querySelectorAll(".tarjeta");
+
+tarjetas.forEach(tarjeta=>{
+
+tarjeta.querySelector(".cabecera").addEventListener("click",()=>{
+
+tarjeta.classList.toggle("activa");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
